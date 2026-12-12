@@ -1,0 +1,24 @@
+{
+  "note": "The 18 lessons the demo Brain starts with. `npm run reset` removes every other lesson, so each take starts from the same Brain.",
+  "seedTopics": [
+    "async:unhandled-rejection",
+    "cache:stampede",
+    "ci:flaky-tests-timing",
+    "cors:preflight",
+    "docker:layer-cache",
+    "env:dotenv-precedence",
+    "git:force-push-safety",
+    "http:retry-idempotency",
+    "jwt:clock-skew",
+    "k8s:oom-limits",
+    "node:esm-cjs-interop",
+    "postgres:migration-lock",
+    "queue-worker:batch-retry-deadlock",
+    "queue-worker:retry-attempts-cap",
+    "redis:eviction-policy",
+    "security:no-secrets-in-logs",
+    "sql:n-plus-one",
+    "tls:cert-expiry"
+  ],
+  "seedTags": ["deadlock", "postgres", "queue", "retry"]
+}

@@ -3,7 +3,7 @@
 A tiny webhook queue worker with one open task (`TASK.md`) and one planted trap.
 The demo shows that the second agent knows about the trap before it writes a line, because a lesson from an earlier session lives in a cachly Brain.
 
-Clone and record. No signup needed: `.mcp.json` (Claude Code) and `opencode.json` (OpenCode) already point to a demo Brain.
+No signup needed: one setup command points Claude Code (`.mcp.json`) and OpenCode (`opencode.json`) to a demo Brain.
 
 ## Setup (once, before recording)
 
@@ -11,8 +11,19 @@ Clone and record. No signup needed: `.mcp.json` (Claude Code) and `opencode.json
 git clone https://github.com/cachly-dev/agent-relay-opencode-demo
 cd agent-relay-opencode-demo
 npm install
-npm test            # 3 tests fail: the task is open
-npx -y @cachly-dev/mcp-server@latest --version   # warms the npx cache, so the first tool call is fast
+npm run setup -- <demo key>   # the key comes with the invitation to record
+npm test                      # 3 tests fail on purpose: the task is still open
+```
+
+`npm run setup` writes `.mcp.json` and `opencode.json` from the two example files and downloads the cachly MCP server once, so the first tool call in the recording is fast.
+Both files are git-ignored, so `git status` stays clean and the key never appears in a diff or in `.relay/handoff.md`.
+The setup ends with a check like this:
+
+```
+Repository: clean (git status shows no changes)
+Tests:      3 of 3 fail (expected: 3 of 3, the task is open)
+Demo Brain: 18 lessons (expected: 18)
+Ready to record.
 ```
 
 You need Node 20 or newer, Claude Code, OpenCode and [Agent Relay](https://github.com/YoussofAshraf/omarchy-agent-relay).
@@ -50,16 +61,18 @@ Store what you learned with learn_from_attempts, then call session_end.
 
 The next agent, in any tool, starts with that lesson too.
 
-## Record a second take
+## Record another take
 
 ```bash
-git restore src/worker.ts
-rm -rf .relay
+npm run reset
 ```
+
+This puts the repository back to the published commit, deletes `.relay`, and removes every lesson and session the last take added to the demo Brain.
+It ends with the same check as the setup.
 
 ## About the demo key
 
-The key in the two config files is a throwaway key for a demo Brain with synthetic lessons. It is public on purpose. Do not store anything private in it, and do not run `claim` on it.
+The demo key opens a throwaway demo Brain with synthetic lessons. Do not store anything private in it, and do not run `claim` on it.
 
 For your own projects, get your own free Brain:
 

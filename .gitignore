@@ -1,2 +1,5 @@
 node_modules/
 .relay/
+# Written by `npm run setup -- <demo key>`; they hold the key, so git never sees them.
+.mcp.json
+opencode.json

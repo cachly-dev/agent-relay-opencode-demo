@@ -4,6 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "reset": "node scripts/reset.mjs",
     "test": "node --import tsx --test test/worker.test.ts",
     "typecheck": "tsc --noEmit"
   },

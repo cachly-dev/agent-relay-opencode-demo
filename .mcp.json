@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "cachly": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@cachly-dev/mcp-server@latest"
+      ],
+      "env": {
+        "CACHLY_JWT": "PASTE_DEMO_KEY_FROM_SHARED_GIST",
+        "CACHLY_BRAIN_INSTANCE_ID": "46a9ea25-cc05-4b5e-a4e9-f5143dec64ad"
+      }
+    }
+  }
+}
